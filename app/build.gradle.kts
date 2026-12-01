@@ -12,8 +12,13 @@ android {
         applicationId = "com.example.videoconverter"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
+
+        // The maintained FFmpegKit fork only ships arm64-v8a binaries.
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
     }
 
     buildTypes {
@@ -40,4 +45,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.core:core-ktx:1.15.0")
+
+    // FFmpegKit (community-maintained fork, LGPL "full" variant). Pinned version.
+    implementation("dev.ffmpegkit-maintained:ffmpeg-kit-full:6.0.3")
 }
